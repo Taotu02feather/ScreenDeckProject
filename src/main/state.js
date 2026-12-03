@@ -42,6 +42,8 @@ function createState() {
     scroll: 0,
     zoom: 1,
     mirrorZoom: 1,
+    // 取景方式：width = 按宽度铺满（默认，竖版可滚动）；page = 整页适配（一屏看全）
+    fit: 'width',
     // 捕获流重建计数器：变更时两个视图都会重新建立 capture（用于画面异常时重连）
     captureNonce: 0,
     laser: { x: 0.5, y: 0.5, visible: false, at: 0 },
@@ -100,6 +102,10 @@ class DocState extends EventEmitter {
       s.captureNonce = Math.max(0, Math.trunc(finite(input.captureNonce, s.captureNonce)));
     }
 
+    if (input.fit === 'width' || input.fit === 'page') {
+      s.fit = input.fit;
+    }
+
     if (input.laser && typeof input.laser === 'object') {
       const l = input.laser;
       s.laser = {
@@ -126,6 +132,7 @@ class DocState extends EventEmitter {
     // 缩放必须复位：否则上一份文档调大的倍数会带过来，新文档一打开就只看到一角
     s.zoom = 1;
     s.mirrorZoom = 1;
+    s.fit = 'width';
     s.captureNonce += 1;
     s.laser = { x: 0.5, y: 0.5, visible: false, at: 0 };
     s.rev += 1;

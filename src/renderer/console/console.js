@@ -21,6 +21,8 @@
     btnPrevPage: document.getElementById('btn-prev-page'),
     btnNextPage: document.getElementById('btn-next-page'),
     btnFit: document.getElementById('btn-fit'),
+    btnZoomIn: document.getElementById('btn-zoom-in'),
+    btnZoomOut: document.getElementById('btn-zoom-out'),
     btnReconnect: document.getElementById('btn-reconnect'),
     chkInject: document.getElementById('chk-inject'),
     mirrorTitle: document.getElementById('mirror-title'),
@@ -755,6 +757,14 @@
     queuePatch({ zoom: 1, scroll: 0 });
     if (state) viewer.apply(state).catch(() => {});
   });
+
+  // +/- 按钮：调整共享缩放，大屏和映射窗同步变化
+  const zoomBy = (step) => {
+    const current = state ? state.zoom || 1 : 1;
+    queuePatch({ zoom: clamp(current + step, 0.2, 6) });
+  };
+  dom.btnZoomIn.addEventListener('click', () => zoomBy(0.1));
+  dom.btnZoomOut.addEventListener('click', () => zoomBy(-0.1));
 
   dom.chkInject.addEventListener('change', () => {
     injectEnabled = dom.chkInject.checked;

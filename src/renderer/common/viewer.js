@@ -148,6 +148,9 @@
       this.teardown();
       this.kind = 'none';
       this.pageCount = 0;
+      // 必须一起清零：否则换到页数相同的文档时，会误判为"已经上报过"而不再上报，
+      // 主进程的 pageCount 停留在 0，翻页就被夹在 1 页之内（表现为完全没法翻页）。
+      this.reportedPageCount = 0;
       this.chapters = [];
       this.contentHeight = 0;
       this.geomKey = '';
@@ -174,6 +177,7 @@
 
       if (this.pageCount > 0 && this.pageCount !== this.reportedPageCount && global.screenDeck.patch) {
         this.reportedPageCount = this.pageCount;
+        console.log(`[viewer] 上报页数 = ${this.pageCount}`);
         global.screenDeck.patch({ pageCount: this.pageCount });
       }
     }
@@ -252,8 +256,13 @@
       if (renderToken !== this.renderToken || token !== this.token) return;
 
       const base = page.getViewport({ scale: 1 });
-      // 按宽度铺满：整页宽度充满视口，纵向可滚动。想整页看全就按 F 或点「适配」。
-      const fitScale = width / base.width;
+      // 取景方式：
+      //   width = 按宽度铺满（默认，竖版页面纵向可滚动）
+      //   page  = 整页适配（一屏看全，两侧留黑边）
+      const fitScale =
+        state.fit === 'page'
+          ? Math.min(width / base.width, height / base.height)
+          : width / base.width;
       const viewport = page.getViewport({ scale: fitScale * scaleFactor });
 
       const canvas = this.canvas;
