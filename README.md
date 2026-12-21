@@ -105,4 +105,4 @@ src/
 
 ## 许可证
 
-[MITNC-1.0（MIT + NO CLAUDE）](LICENSE)。该许可证适用于此后发布的版本；此前已发布的版本仍适用其原有许可。
+本项目整体采用 [MITNC-1.0（MIT + NO CLAUDE）](LICENSE) 许可证。
