@@ -2,6 +2,12 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### 变更
+
+- 许可证由 MIT 切换为 MITNC-1.0（MIT + NO CLAUDE），此前已发布的版本仍适用其原有许可。
+
 ## [0.1.2] - 2026-11-10
 
 在真实双屏环境上试跑后的一轮修复。

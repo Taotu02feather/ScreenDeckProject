@@ -15,7 +15,7 @@
     "preflight": "node scripts/preflight.js"
   },
   "author": "",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "devDependencies": {
     "electron": "^33.0.0"
   },
